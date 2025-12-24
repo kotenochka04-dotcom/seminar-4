@@ -1,1 +1,661 @@
+//ЗАДАЧА 1
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
+class Sensor {
+private:
+    double signalStrength; // сила сигнала в дБ
+    bool isActive;         // состояние датчика
+
+public:
+    // Конструктор с параметром
+    Sensor(double strength) {
+        setSignalStrength(strength); // используем сеттер для проверки
+        activate(); // включаем датчик по умолчанию
+    }
+
+    // Включение датчика
+    void activate() {
+        isActive = true;
+    }
+
+    // Выключение датчика
+    void deactivate() {
+        isActive = false;
+    }
+
+    // Установка силы сигнала с проверкой
+    void setSignalStrength(double s) {
+        if (s < 0) {
+            signalStrength = 0;
+        } else {
+            signalStrength = s;
+        }
+    }
+
+    // Получение силы сигнала
+    double getSignalStrength() {
+        return signalStrength;
+    }
+
+    // Вывод состояния
+    void printStatus() {
+        cout << fixed << setprecision(1);
+        cout << "Datchik ";
+        if (isActive) {
+            cout << "aktiven";
+        } else {
+            cout << "vyklyuchen";
+        }
+        cout << " | Sila signala: " << signalStrength << " dB" << endl;
+    }
+};
+
+int main() {
+    Sensor s1(45.5);
+    s1.printStatus();
+    
+    s1.setSignalStrength(-10);
+    s1.printStatus();
+    
+    s1.deactivate();
+    s1.printStatus();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 2
+#include <iostream>
+using namespace std;
+
+class Trajectory {
+private:
+    double startX, startY; // координаты старта
+    double angle;          // угол подъёма в градусах
+
+public:
+    // Конструктор по умолчанию
+    Trajectory() : startX(0), startY(0), angle(0) {}
+    
+    // Конструктор с параметрами
+    Trajectory(double x, double y, double ang) {
+        startX = x;
+        startY = y;
+        angle = ang;
+    }
+    
+    // Вывод данных траектории
+    void printTrajectory() {
+        cout << "Start: (" << startX << ", " << startY 
+             << "), ugol: " << angle << "°" << endl;
+    }
+};
+
+int main() {
+    Trajectory t1;
+    Trajectory t2(100, 200, 45);
+    
+    t1.printTrajectory();
+    t2.printTrajectory();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 3
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Engine {
+private:
+    double thrust;   // тяга в Н
+    double fuelFlow; // расход топлива в кг/с
+
+public:
+    // Конструктор
+    Engine(double T, double F) {
+        thrust = T;
+        fuelFlow = F;
+    }
+    
+    // Расчет удельного импульса
+    double getSpecificImpulse() {
+        const double g = 9.81;
+        if (fuelFlow == 0) return 0; // защита от деления на ноль
+        return thrust / (fuelFlow * g);
+    }
+    
+    // Вывод информации
+    void printInfo() {
+        cout << fixed << setprecision(2);
+        cout << "Tyaga: " << thrust << " H | "
+             << "Raskhod: " << fuelFlow << " kg/s | "
+             << "Udel'nyj impuls: " << getSpecificImpulse() << " s" << endl;
+    }
+};
+
+int main() {
+    Engine e1(5000, 2.5);
+    e1.printInfo();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 4
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Gyroscope {
+private:
+    double angularVelocity;    // скорость вращения
+    bool calibrationRequired;  // флаг калибровки
+
+public:
+    // Конструктор
+    Gyroscope(double velocity, bool needCalibration) {
+        angularVelocity = velocity;
+        calibrationRequired = needCalibration;
+    }
+    
+    // Калибровка
+    void calibrate() {
+        calibrationRequired = false;
+    }
+    
+    // Вывод состояния
+    void printStatus() {
+        cout << fixed << setprecision(1);
+        cout << "Skorost': " << angularVelocity << " °/s | Kalibrovka ";
+        if (calibrationRequired) {
+            cout << "trebuetsya" << endl;
+        } else {
+            cout << "ne trebuetsya" << endl;
+        }
+    }
+};
+
+int main() {
+    Gyroscope g1(120.5, true);
+    g1.printStatus();
+    
+    g1.calibrate();
+    g1.printStatus();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 5
+#include <iostream>
+using namespace std;
+
+class Autopilot {
+private:
+    double courseAngle; // курс в градусах
+    double altitude;    // высота в метрах
+
+public:
+    // Конструктор
+    Autopilot(double course, double alt) {
+        courseAngle = course;
+        altitude = alt;
+    }
+    
+    // Изменение курса
+    void changeCourse(double delta) {
+        courseAngle += delta;
+    }
+    
+    // Изменение высоты
+    void changeAltitude(double delta) {
+        altitude += delta;
+    }
+    
+    // Вывод статуса
+    void printStatus() {
+        cout << "Kurs: " << courseAngle << "°, vysota: " << altitude << " m" << endl;
+    }
+};
+
+int main() {
+    Autopilot a1(90, 1000);
+    a1.changeCourse(10);
+    a1.changeAltitude(500);
+    a1.printStatus();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 6
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class RocketStage {
+private:
+    double thrust;   // тяга в Н
+    double burnTime; // время работы в секундах
+    double mass;     // масса ступени в кг
+
+public:
+    // Конструктор
+    RocketStage(double T, double t, double m) {
+        thrust = T;
+        burnTime = t;
+        mass = m;
+    }
+    
+    // Расчет приращения скорости по формуле Циолковского
+    double getDeltaV() {
+        if (mass == 0) return 0; // защита от деления на ноль
+        return (thrust * burnTime) / mass;
+    }
+    
+    // Вывод информации о ступени
+    void printInfo() {
+        cout << fixed << setprecision(2);
+        cout << "Stupen': tyaga=" << thrust << " H, vremya=" << burnTime 
+             << " s, massa=" << mass << " kg, ΔV=" << getDeltaV() << " m/s" << endl;
+    }
+};
+
+int main() {
+    RocketStage s1(5000, 10, 1000);
+    RocketStage s2(7000, 8, 900);
+    RocketStage s3(9000, 6, 800);
+    
+    s1.printInfo();
+    s2.printInfo();
+    s3.printInfo();
+    
+    double totalV = s1.getDeltaV() + s2.getDeltaV() + s3.getDeltaV();
+    
+    cout << fixed << setprecision(2);
+    cout << "Itogovaya skorost' rakety: " << totalV << " m/s" << endl;
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 7
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class FlightComputer {
+private:
+    double altitude;  // высота в метрах
+    double velocity;  // скорость в м/с
+    double fuel;      // топливо в кг
+    double thrust;    // тяга в Н
+
+public:
+    // Конструктор
+    FlightComputer(double alt, double vel, double f, double thr) {
+        altitude = alt;
+        velocity = vel;
+        fuel = f;
+        thrust = thr;
+    }
+    
+    // Симуляция одного шага времени
+    void simulateStep(double dt) {
+        if (fuel <= 0) return; // если топливо кончилось
+        
+        // Обновление скорости
+        velocity += (thrust / 1000 - 9.8) * dt;
+        
+        // Обновление высоты
+        altitude += velocity * dt;
+        
+        // Уменьшение топлива
+        fuel -= dt * 2;
+        if (fuel < 0) fuel = 0;
+    }
+    
+    // Вывод статуса
+    void printStatus(double time) {
+        cout << fixed << setprecision(1);
+        cout << "t=" << time << " s: vysota=" << altitude 
+             << " m, skorost'=" << velocity << " m/s, toplivo=" << fuel << " kg" << endl;
+    }
+};
+
+int main() {
+    FlightComputer fc(0, 0, 100, 12000);
+    
+    double time = 0;
+    double dt = 0.5;
+    
+    for (int i = 0; i < 5; i++) {
+        time += dt;
+        fc.simulateStep(dt);
+        fc.printStatus(time);
+    }
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 8
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class NavigationSystem {
+private:
+    double x, y;           // текущие координаты
+    double velocityX, velocityY; // проекции скорости
+    bool gpsAvailable;     // доступность GPS
+
+public:
+    // Конструктор
+    NavigationSystem(double startX, double startY, double vX, double vY, bool gps) {
+        x = startX;
+        y = startY;
+        velocityX = vX;
+        velocityY = vY;
+        gpsAvailable = gps;
+    }
+    
+    // Интегрирование положения
+    void integratePosition(double dt) {
+        x += velocityX * dt;
+        y += velocityY * dt;
+    }
+    
+    // Коррекция по GPS
+    void correctGPS(double realX, double realY) {
+        if (gpsAvailable) {
+            x = (x + realX) / 2; // среднее между текущими и реальными
+            y = (y + realY) / 2;
+        }
+    }
+    
+    // Вывод координат
+    void printPosition() {
+        cout << fixed << setprecision(1);
+        cout << "Skoordinovannye koordinaty: (" << x << ", " << y << ")" << endl;
+    }
+};
+
+int main() {
+    NavigationSystem nav(0, 0, 100, 50, true);
+    
+    nav.integratePosition(1.0); // шаг 1 секунда
+    nav.correctGPS(10, 60);
+    nav.printPosition();
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 9
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class AutonomousControl {
+private:
+    double altitude;       // текущая высота
+    double thrust;         // текущая тяга
+    double targetAltitude; // целевая высота
+
+public:
+    // Конструктор
+    AutonomousControl(double alt, double thr, double target) {
+        altitude = alt;
+        thrust = thr;
+        targetAltitude = target;
+    }
+    
+    // Обновление управления
+    void updateControl() {
+        if (altitude < targetAltitude) {
+            thrust += 100; // увеличиваем тягу
+        } else {
+            thrust -= 100; // уменьшаем тягу
+        }
+        
+        // Ограничиваем тягу снизу
+        if (thrust < 0) thrust = 0;
+    }
+    
+    // Симуляция шага
+    void simulateStep(double dt) {
+        altitude += (thrust / 500) * dt;
+    }
+    
+    // Вывод статуса
+    void printStatus() {
+        cout << fixed << setprecision(0);
+        cout << "Vysota: " << altitude << " m, tyaga: " << thrust << endl;
+    }
+};
+
+int main() {
+    AutonomousControl ac(0, 2000, 5000);
+    
+    for (int i = 0; i < 5; ++i) {
+        ac.updateControl();
+        ac.simulateStep(1.0);
+        ac.printStatus();
+    }
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 10
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+class DroneFlight {
+private:
+    vector<double> x; // координаты X
+    vector<double> y; // координаты Y
+    double totalDistance; // пройденное расстояние
+
+public:
+    // Конструктор
+    DroneFlight() {
+        totalDistance = 0;
+        // Начальная точка (0, 0)
+        x.push_back(0);
+        y.push_back(0);
+    }
+    
+    // Добавление точки
+    void addPoint(double newX, double newY) {
+        // Если уже есть предыдущие точки, вычисляем расстояние
+        if (!x.empty()) {
+            double dx = newX - x.back();
+            double dy = newY - y.back();
+            totalDistance += sqrt(dx*dx + dy*dy);
+        }
+        
+        // Добавляем новую точку
+        x.push_back(newX);
+        y.push_back(newY);
+    }
+    
+    // Получение суммарного расстояния
+    double getTotalDistance() {
+        return totalDistance;
+    }
+    
+    // Вывод маршрута
+    void printPath() {
+        cout << "Tochki marshruta:" << endl;
+        for (size_t i = 0; i < x.size(); ++i) {
+            cout << "(" << x[i] << ", " << y[i] << ")" << endl;
+        }
+    }
+};
+
+int main() {
+    DroneFlight d;
+    
+    d.addPoint(0, 0);
+    d.addPoint(3, 4);
+    d.addPoint(6, 8);
+    
+    d.printPath();
+    cout << "Proydeno: " << d.getTotalDistance() << " m" << endl;
+    
+    return 0;
+}
+
+
+//ЗАДАЧА 11
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+// 1. Класс Engine
+class Engine {
+private:
+    double thrust;    // тяга в Н
+    double fuelFlow;  // расход топлива в кг/с
+    double fuel;      // оставшееся топливо в кг
+
+public:
+    // Конструктор
+    Engine(double thr, double flow, double f) {
+        thrust = thr;
+        fuelFlow = flow;
+        fuel = f;
+    }
+    
+    // Получение текущей тяги
+    double getThrust() {
+        return thrust;
+    }
+    
+    // Проверка наличия топлива
+    bool hasFuel() {
+        return fuel > 0;
+    }
+    
+    // Сжигание топлива за время dt
+    void burn(double dt) {
+        if (hasFuel()) {
+            double fuelBurned = fuelFlow * dt;
+            if (fuelBurned > fuel) {
+                fuelBurned = fuel; // не можем сжечь больше, чем есть
+            }
+            fuel -= fuelBurned;
+        }
+    }
+    
+    // Получение оставшегося топлива
+    double getFuel() {
+        return fuel;
+    }
+};
+
+// 2. Класс Navigation
+class Navigation {
+private:
+    double altitude;     // высота в м
+    double velocity;     // скорость в м/с
+    double acceleration; // ускорение в м/с²
+    double mass;         // масса в кг
+
+public:
+    // Конструктор
+    Navigation(double alt, double vel, double m) {
+        altitude = alt;
+        velocity = vel;
+        mass = m;
+        acceleration = 0;
+    }
+    
+    // Обновление параметров полета
+    void update(double thrust, double dt) {
+        // Расчет ускорения
+        acceleration = thrust / mass - 9.81;
+        
+        // Обновление скорости
+        velocity += acceleration * dt;
+        
+        // Обновление высоты
+        altitude += velocity * dt;
+        
+        // Высота не может быть отрицательной
+        if (altitude < 0) altitude = 0;
+    }
+    
+    // Вывод статуса
+    void printStatus(double time) {
+        cout << fixed << setprecision(2);
+        cout << "t=" << setw(5) << time << " s | "
+             << "h=" << setw(8) << altitude << " m | "
+             << "v=" << setw(8) << velocity << " m/s | "
+             << "a=" << setw(8) << acceleration << " m/s²" << endl;
+    }
+    
+    // Получение высоты
+    double getAltitude() {
+        return altitude;
+    }
+};
+
+// 3. Класс AutonomousFlightSystem
+class AutonomousFlightSystem {
+private:
+    Engine engine;
+    Navigation nav;
+    double time; // текущее время
+
+public:
+    // Конструктор
+    AutonomousFlightSystem(Engine e, Navigation n) : engine(e), nav(n) {
+        time = 0;
+    }
+    
+    // Симуляция полета
+    void simulate(double dt, double totalTime) {
+        cout << "--- Nachalo simulacii ---" << endl;
+        nav.printStatus(time); // начальное состояние
+        
+        while (time < totalTime && engine.hasFuel()) {
+            time += dt;
+            engine.burn(dt);
+            nav.update(engine.getThrust(), dt);
+            nav.printStatus(time);
+        }
+        
+        printSummary();
+    }
+    
+    // Вывод итогов
+    void printSummary() {
+        cout << "--- Polet zavershen ---" << endl;
+        cout << "Ostavsheesya toplivo: " << engine.getFuel() << " kg" << endl;
+        cout << "Konechnaya vysota: " << nav.getAltitude() << " m" << endl;
+    }
+};
+
+int main() {
+    // Создание объектов
+    Engine engine(15000, 5, 50);        // тяга 15000 Н, расход 5 кг/с, топливо 50 кг
+    Navigation nav(0, 0, 1000);         // начальная высота 0, скорость 0, масса 1000 кг
+    
+    // Создание системы управления
+    AutonomousFlightSystem system(engine, nav);
+    
+    // Запуск симуляции
+    system.simulate(1.0, 20.0); // шаг 1 с, общее время 20 с
+    
+    return 0;
+}
